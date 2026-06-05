@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>m-Indicator - Smart Transit App</title>
+  <title>Next Station - Next-Gen Urban Transit Platform</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Leaflet Maps -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -26,8 +26,11 @@
     }
 
     .leaflet-popup-content-wrapper {
+      background: #141414 !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 230, 0, 0.2) !important;
       border-radius: 12px !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
     }
 
     .leaflet-popup-tip {
@@ -35,7 +38,13 @@
     }
 
     #india-map .leaflet-control-zoom a {
-      color: #1A428A;
+      color: #FFE600;
+      background-color: #141414;
+      border-bottom: 1px solid #222;
+    }
+    
+    #india-map .leaflet-control-zoom a:hover {
+      background-color: #222;
     }
   </style>
 </head>
@@ -44,7 +53,7 @@
   <!-- Intro Video Overlay -->
   <div id="intro-overlay">
     <div class="intro-logo-container">
-      <img src="/m-indicator opening logo.jpeg" alt="m-Indicator Intro" id="intro-logo">
+      <img src="/next-station-logo.png" alt="Next Station Intro" id="intro-logo" style="max-width: 380px;">
     </div>
   </div>
 
@@ -55,17 +64,8 @@
     <div class="drawer-header">
       <div class="drawer-profile">
         <a href="/M-indicator-2.0/" class="logo text-decoration-none" style="text-decoration:none; margin: 0; padding: 0;">
-          <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="45" fill="#C10000" />
-            <circle cx="50" cy="50" r="26" fill="white" />
-            <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-            <circle cx="50" cy="50" r="7" fill="white" />
-            <path d="M18 50L30 40V60L18 50Z" fill="white" />
-            <path d="M82 50L70 40V60L82 50Z" fill="white" />
-            <rect x="34" y="47" width="8" height="6" fill="white" />
-            <rect x="58" y="47" width="8" height="6" fill="white" />
-          </svg>
-          <span class="brand-name" style="font-size: 1.1rem;"><strong>m</strong>-Indicator</span>
+          <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 32px; height: 32px; object-fit: contain;" />
+          <span class="brand-name" style="font-size: 1.1rem; font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
         </a>
       </div>
       <button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">
@@ -107,7 +107,7 @@
       <li><a href="/M-indicator-2.0/upcoming.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg></span> M-Indicator 2.0</a></li>
+            </svg></span> Next Station 2.0</a></li>
       <div class="drawer-divider"></div>
       <li><a href="/M-indicator-2.0/resumedb.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -152,7 +152,7 @@
           </svg>
         </a>
       </div>
-      <p class="drawer-copyright">&copy; 2026 Mobond App · Built for the Indian Commuter</p>
+      <p class="drawer-copyright">&copy; 2026 Next Station · Built for the Indian Commuter</p>
     </div>
   </aside>
 
@@ -164,24 +164,14 @@
           <span></span><span></span><span></span>
         </button>
         <a href="/M-indicator-2.0/" class="logo text-decoration-none" style="text-decoration:none;">
-          <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="45" fill="#C10000" />
-            <circle cx="50" cy="50" r="26" fill="white" />
-            <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-            <circle cx="50" cy="50" r="7" fill="white" />
-            <path d="M18 50L30 40V60L18 50Z" fill="white" />
-            <path d="M82 50L70 40V60L82 50Z" fill="white" />
-            <rect x="34" y="47" width="8" height="6" fill="white" />
-            <rect x="58" y="47" width="8" height="6" fill="white" />
-          </svg>
-          <span class="brand-name"><strong>m</strong>-Indicator</span>
+          <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 36px; height: 36px; object-fit: contain;" />
+          <span class="brand-name" style="font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
         </a>
       </div>
       <div class="nav-links">
-        <a href="/M-indicator-2.0/upcoming.html" style="color:var(--primary-blue);font-weight:700;font-size:1.05rem;">M-Indicator
-          2.0</a>
+        <a href="/M-indicator-2.0/upcoming.html" style="color:var(--primary-red);font-weight:700;font-size:1.05rem;">Next Station 2.0</a>
         <a href="/M-indicator-2.0/resumedb.html" class="btn"
-          style="background-color:var(--primary-red);color:white;border-radius:30px;font-weight:700;padding:12px 28px;font-size:1.05rem;">ResumeDB</a>
+          style="background-color:var(--primary-red);color:#0a0a0a;border-radius:30px;font-weight:700;padding:12px 28px;font-size:1.05rem;">ResumeDB</a>
       </div>
     </div>
   </nav>
@@ -217,6 +207,14 @@
 
   <!-- Hero Section -->
   <header class="hero">
+    <div class="speed-lines-container">
+      <div class="speed-line"></div>
+      <div class="speed-line"></div>
+      <div class="speed-line"></div>
+      <div class="speed-line"></div>
+      <div class="speed-line"></div>
+      <div class="speed-line"></div>
+    </div>
     <div class="hero-bg-anim">
       <!-- Background Layers (furthest to closest) -->
       <div class="hero-layer layer-skyline-back"></div>
@@ -232,9 +230,8 @@
     </div>
     <div class="container hero-content">
       <div class="hero-text">
-        <h1>Smart Transit for<br><span class="highlight-red">Smart Cities</span></h1>
-        <p>Navigate Mumbai and Indian cities like a pro. Live train tracking, bus routes, and offline timetables at your
-          fingertips.</p>
+        <h1>Next-Gen Velocity for<br><span class="highlight-red">Modern Commuters</span></h1>
+        <p>Experience next-level urban mobility. Lightning-fast route prediction, real-time vehicle tracking, and 100% offline timetables for India's busiest cities.</p>
         <div class="hero-buttons center">
           <a href="https://itunes.apple.com/in/app/m-indicator/id593278253?mt=8" target="_blank" class="store-img-btn">
             <img src="/appstore.png" alt="Download on App Store" />
@@ -273,7 +270,7 @@
   <!-- Features Section -->
   <section class="features" id="features">
     <div class="container section-header reveal">
-      <h2>Comprehensive <span class="highlight-blue">Features</span></h2>
+      <h2>Engineered for <span class="highlight-blue">Speed & Precision</span></h2>
       <p>Your ultimate digital companion for seamless urban mobility.</p>
     </div>
 
@@ -393,7 +390,7 @@
 
         <!-- Women Safety -->
         <div class="m-feature-card">
-          <div class="m-icon-wrapper" style="background: #fdf2f8; color: #db2777;">
+          <div class="m-icon-wrapper" style="background: rgba(219, 39, 119, 0.1); color: #db2777;">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9z"></path>
               <path d="M12 12V3"></path>
@@ -424,9 +421,8 @@
   <section class="testimonials-section bg-light" id="testimonials"
     style="padding: 80px 0; overflow: hidden; position: relative;">
     <div class="container text-center" style="margin-bottom: 40px;">
-      <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--primary-blue);">What Mumbai is Saying</h2>
-      <p style="color: var(--text-light); font-size: 1.125rem;">Live reviews sourced directly from the Google Play
-        Store.</p>
+      <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark);">What Mumbai is Saying</h2>
+      <p style="color: var(--text-light); font-size: 1.125rem;">Live reviews sourced directly from the Google Play Store.</p>
     </div>
 
     <div class="marquee-wrapper">
@@ -434,8 +430,7 @@
         <!-- Live Play Store Review 1 -->
         <div class="testimonial-card">
           <div class="t-stars">★★★★★</div>
-          <p class="t-text">"Extremely useful app. I have been using it for more than ten years and admire every
-            improvement with every update. No need to look for any another app of this type."</p>
+          <p class="t-text">"Extremely useful app. I have been using it for more than ten years and admire every improvement with every update. No need to look for any another app of this type."</p>
           <div class="t-user">
             <img src="https://play-lh.googleusercontent.com/a/ACg8ocIYECDRKCGlWliIeIk-jSZfgvaPyvfWJfJdBoUJiD7cW9Ca9w=mo"
               alt="Basant Malpani" referrerpolicy="no-referrer">
@@ -449,8 +444,7 @@
         <!-- Live Play Store Review 2 -->
         <div class="testimonial-card">
           <div class="t-stars">★★★★★</div>
-          <p class="t-text">"Using this app while traveling by train. Getting train timings for all fast local, Slow
-            local, Mail train. its easy to use. Till now happy with the app."</p>
+          <p class="t-text">"Using this app while traveling by train. Getting train timings for all fast local, Slow local, Mail train. its easy to use. Till now happy with the app."</p>
           <div class="t-user">
             <img src="https://play-lh.googleusercontent.com/a-/ALV-UjX61jz8SvXXGSuAOAXCKZMCwe-aS3Qbbr0E-09gNI4ZPbApGIw"
               alt="Jeniferstella" referrerpolicy="no-referrer">
@@ -464,8 +458,7 @@
         <!-- Live Play Store Review 3 -->
         <div class="testimonial-card">
           <div class="t-stars">★★★★★</div>
-          <p class="t-text">"Apps like m-Indicator set a great example of how public service apps should be developed.
-            The app is free to use and provides accurate and helpful information."</p>
+          <p class="t-text">"Apps like Next Station set a great example of how public service apps should be developed. The app is free to use and provides accurate and helpful information."</p>
           <div class="t-user">
             <img src="https://play-lh.googleusercontent.com/a-/ALV-UjVNzAEydPKlRn6oAyt_nd34dvcophHBm1WShVwjHRIrgRKS5Mg"
               alt="Deepak Sarafdar" referrerpolicy="no-referrer">
@@ -479,8 +472,7 @@
         <!-- Live Play Store Review 4 -->
         <div class="testimonial-card">
           <div class="t-stars">★★★★☆</div>
-          <p class="t-text">"App is good. Many newly added AC buses are showing in the list. Helpful for new commuters
-            navigating municipal corporation transport buses."</p>
+          <p class="t-text">"App is good. Many newly added AC buses are showing in the list. Helpful for new commuters navigating municipal corporation transport buses."</p>
           <div class="t-user">
             <img
               src="https://play-lh.googleusercontent.com/a/ACg8ocIMs5hCiTA13bCCaOl6Xm0Eo7nlnrCt3JHyy6ENDQWcx9P8c3s=mo"
@@ -495,8 +487,7 @@
         <!-- Duplicate for CSS Marquee Loop -->
         <div class="testimonial-card">
           <div class="t-stars">★★★★★</div>
-          <p class="t-text">"Extremely useful app. I have been using it for more than ten years and admire every
-            improvement with every update. No need to look for any another app of this type."</p>
+          <p class="t-text">"Extremely useful app. I have been using it for more than ten years and admire every improvement with every update. No need to look for any another app of this type."</p>
           <div class="t-user">
             <img src="https://play-lh.googleusercontent.com/a/ACg8ocIYECDRKCGlWliIeIk-jSZfgvaPyvfWJfJdBoUJiD7cW9Ca9w=mo"
               alt="Basant Malpani" referrerpolicy="no-referrer">
@@ -510,8 +501,7 @@
         <!-- Duplicate for CSS Marquee Loop -->
         <div class="testimonial-card">
           <div class="t-stars">★★★★★</div>
-          <p class="t-text">"Using this app while traveling by train. Getting train timings for all fast local, Slow
-            local, Mail train. its easy to use. Till now happy with the app."</p>
+          <p class="t-text">"Using this app while traveling by train. Getting train timings for all fast local, Slow local, Mail train. its easy to use. Till now happy with the app."</p>
           <div class="t-user">
             <img src="https://play-lh.googleusercontent.com/a-/ALV-UjX61jz8SvXXGSuAOAXCKZMCwe-aS3Qbbr0E-09gNI4ZPbApGIw"
               alt="Jeniferstella" referrerpolicy="no-referrer">
@@ -530,22 +520,17 @@
     <div class="container">
       <div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: center;">
         <div style="flex: 1; min-width: 300px;">
-          <h2 style="font-size: 2.5rem; margin-bottom: 24px;">Born out of <br><span class="highlight-red">commuter
-              frustration</span></h2>
+          <h2 style="font-size: 2.5rem; margin-bottom: 24px;">Born from <br><span class="highlight-red">Urban Velocity</span></h2>
           <p style="color: var(--text-light); font-size: 1.125rem; margin-bottom: 24px;">Launched in 2010 by
-            <strong>Sachin
-              Suryakant Teke</strong>, m-Indicator started because one tech-commuter was fed up with chaotic train
-            information. It
-            wasn't just built for tech; it was built as a <strong>digital lifeline</strong> to navigate complex local
-            transport realistically.
+            <strong>Sachin Suryakant Teke</strong>, Next Station started because one tech-commuter was fed up with chaotic transit information. It wasn't just built for tech; it was built as a <strong>digital lifeline</strong> to navigate complex local transport realistically.
           </p>
           <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
             <img src="/founder.png" alt="Sachin Teke"
-              style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-blue); box-shadow: 0 4px 12px rgba(0,0,0,0.1);" />
+              style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-red); box-shadow: 0 4px 12px rgba(255, 230, 0, 0.15);" />
             <div>
               <div style="font-weight: 700; color: var(--text-dark); font-size: 1.1rem;">Sachin Suryakant Teke</div>
               <a href="https://www.linkedin.com/in/sachin-teke-314213b3/" target="_blank"
-                style="color: var(--primary-blue); font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                style="color: var(--primary-red); font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path
                     d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
@@ -558,50 +543,43 @@
             <li><span class="dot red"></span> Women's Safety Module (Works Offline via SMS)</li>
             <li><span class="dot blue"></span> Emergency Police & Jurisdiction Contacts</li>
             <li><span class="dot red"></span> Hidden Peak-Hour "Less Crowded Train" pointers</li>
-            <li><span class="dot blue"></span> Classifieds, Jobs & Weekend Travel Guides</li>
+            <li><span class="dot blue"></span> Classifieds, Jobs &amp; Weekend Travel Guides</li>
           </ul>
         </div>
         <div
-          style="flex: 1; min-width: 300px; background: var(--bg-light); padding: 40px; border-radius: 24px; border: 1px solid rgba(0,0,0,0.05);">
-          <h3 style="margin-bottom: 16px; font-size: 1.5rem; color: var(--primary-blue);">A Mobility Data Goldmine</h3>
+          style="flex: 1; min-width: 300px; background: var(--bg-light); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,230,0,0.1);">
+          <h3 style="margin-bottom: 16px; font-size: 1.5rem; color: var(--primary-red);">A Mobility Data Goldmine</h3>
           <p style="color: var(--text-light); margin-bottom: 24px;">With tens of millions of daily routes queried and
-            shared, m-Indicator holds one of India's richest mobility datasets. This positions it perfectly to spearhead
+            shared, Next Station holds one of India's richest mobility datasets. This positions it perfectly to spearhead
             future urban traffic routing and expansive analytic capabilities.</p>
-
         </div>
       </div>
     </div>
-    </div>
   </section>
 
-  <!-- About Mobond Section -->
+  <!-- About Next Station Section -->
   <section class="about-mobond bg-light" id="about"
-    style="padding: 100px 0; overflow: hidden; border-top: 1px solid rgba(0,0,0,0.05);">
+    style="padding: 100px 0; overflow: hidden; border-top: 1px solid rgba(255,230,0,0.1);">
     <div class="container">
       <div class="about-mobond-content reveal"
         style="display: flex; flex-direction: column; align-items: center; text-align: center;">
         <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 64px;">About <span
-            class="highlight-blue">Mobond</span></h2>
+            class="highlight-blue">Next Station</span></h2>
 
         <div
-          style="background: white; border-radius: 24px; padding: 48px; padding-top: 80px; box-shadow: 0 12px 32px rgba(0,0,0,0.05); max-width: 900px; margin: 0 auto 64px; position: relative; border: 1px solid rgba(0,0,0,0.04);">
+          style="background: #141414; border-radius: 24px; padding: 48px; padding-top: 80px; box-shadow: 0 12px 32px rgba(0,0,0,0.3); max-width: 900px; margin: 0 auto 64px; position: relative; border: 1px solid rgba(255,230,0,0.1);">
           <div
-            style="position: absolute; top: -60px; left: 50%; transform: translateX(-50%); background: white; padding: 16px 28px; border-radius: 20px; box-shadow: 0 8px 24px rgba(26,66,138,0.15); display: flex; align-items: center; justify-content: center; width: 180px; height: 100px; border: 2px solid #f0f4f8;">
-            <img src="/mobond logo.png" alt="Mobond Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            style="position: absolute; top: -60px; left: 50%; transform: translateX(-50%); background: #1c1c1e; padding: 16px 28px; border-radius: 20px; box-shadow: 0 8px 24px rgba(255,230,0,0.15); display: flex; align-items: center; justify-content: center; width: 180px; height: 100px; border: 2px solid rgba(255,230,0,0.15);">
+            <img src="/next-station-logo.png" alt="Next Station Logo" style="width: 100%; height: 100%; object-fit: contain;">
           </div>
 
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="rgba(193,0,0,0.1)" style="margin-bottom: 24px;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="rgba(255,230,0,0.08)" style="margin-bottom: 24px;">
             <path
               d="M14.017 21v-7.391c0-5.714 4.14-10.378 9.983-10.609l.002.396c0 .321 0 5.4.004 5.61-.397-.03-2.613-.016-3.841.258-1.57.348-2.673 1.341-3.267 2.923-.284.757-.428 1.636-.511 3.011l-2.37.002zM6.027 21v-7.391c0-5.714 4.136-10.378 9.979-10.609l.002.396c0 .321 0 5.4.004 5.61-.397-.03-2.613-.016-3.841.258-1.57.348-2.673 1.341-3.267 2.923-.284.757-.428 1.636-.511 3.011l-2.366.002z" />
           </svg>
 
           <p style="font-size: 1.15rem; color: var(--text-light); line-height: 1.8;">
-            Mobond launched our first free product <strong>m-Indicator</strong> in May 2010. <strong>Mobond</strong> is
-            a combination of two words <em>'Mob'</em> and <em>'Bond'</em>. The name suggests our aim is <strong>'bonding
-              the mob'</strong> or 'bonding the angry crowd'.<br><br>Mobond is dedicated to building software products
-            which will be fundamentally useful to the masses. We regularly collect and process massive amounts of
-            transit data from cities and towns in India to provide updated, reliable travel information to millions of
-            daily commuters.
+            Next Station launched in May 2010 with a vision to build software products that are fundamentally useful to the masses. We regularly collect and process massive amounts of transit data from cities and towns in India to provide updated, reliable travel information to millions of daily commuters.
           </p>
         </div>
 
@@ -637,8 +615,7 @@
     <div class="container cities-content">
       <div class="cities-text">
         <h2>Connecting India's<br><span class="highlight-blue">Mega Cities</span></h2>
-        <p>From the bustling local trains of Mumbai to the sprawling metro network of Delhi, m-Indicator brings clarity
-          to urban mobility across India.</p>
+        <p>From the bustling local trains of Mumbai to the sprawling metro network of Delhi, Next Station brings clarity to urban mobility across India.</p>
         <ul class="city-list">
           <li><span class="dot red"></span> Mumbai (Local, Metro, Bus, Mono)</li>
           <li><span class="dot blue"></span> Pune (Bus, Local)</li>
@@ -649,7 +626,7 @@
       </div>
       <div class="cities-map">
         <div id="india-map"
-          style="width:100%; height:420px; border-radius:20px; overflow:hidden; box-shadow:0 8px 40px rgba(26,66,138,0.18);">
+          style="width:100%; height:420px; border-radius:20px; overflow:hidden; box-shadow:0 8px 40px rgba(255,230,0,0.12);">
         </div>
       </div>
     </div>
@@ -666,34 +643,34 @@
         attributionControl: false
       });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
         maxZoom: 19
       }).addTo(map);
 
       function makeIcon(color) {
         return L.divIcon({
           className: '',
-          html: '<div style="width:16px;height:16px;background:' + color + ';border:3px solid white;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.4);position:relative;"><div style="width:32px;height:32px;background:' + color + '33;border-radius:50%;position:absolute;top:-8px;left:-8px;animation:leaflet-pulse 2s ease-in-out infinite;"></div></div>',
+          html: '<div style="width:16px;height:16px;background:' + color + ';border:3px solid #141414;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.8);position:relative;"><div style="width:32px;height:32px;background:' + color + '33;border-radius:50%;position:absolute;top:-8px;left:-8px;animation:leaflet-pulse 2s ease-in-out infinite;"></div></div>',
           iconSize: [16, 16],
           iconAnchor: [8, 8],
           popupAnchor: [0, -12]
         });
       }
 
-      var redIcon = makeIcon('#C10000');
-      var blueIcon = makeIcon('#1A428A');
+      var yellowIcon = makeIcon('#FFE600');
+      var whiteIcon = makeIcon('#FFFFFF');
 
       var cities = [
-        { name: 'Mumbai', lat: 19.0760, lng: 72.8777, icon: redIcon, modes: 'Local Train · Metro · Bus · Mono Rail' },
-        { name: 'Navi Mumbai', lat: 19.0368, lng: 73.0158, icon: redIcon, modes: 'Local Train · Bus' },
-        { name: 'Thane', lat: 19.2183, lng: 72.9781, icon: redIcon, modes: 'Local Train · Bus' },
-        { name: 'Pune', lat: 18.5204, lng: 73.8567, icon: blueIcon, modes: 'Bus · Local Train' },
-        { name: 'Delhi', lat: 28.6139, lng: 77.2090, icon: redIcon, modes: 'Metro · Bus · DTC' },
-        { name: 'Bengaluru', lat: 12.9716, lng: 77.5946, icon: blueIcon, modes: 'Metro · Bus · BMTC' },
-        { name: 'Ahmedabad', lat: 23.0225, lng: 72.5714, icon: blueIcon, modes: 'AMTS Bus · BRTS · Metro' },
-        { name: 'Nashik', lat: 19.9975, lng: 73.7898, icon: blueIcon, modes: 'City Bus' },
-        { name: 'Nagpur', lat: 21.1458, lng: 79.0882, icon: blueIcon, modes: 'Bus · Metro' },
-        { name: 'Surat', lat: 21.1702, lng: 72.8311, icon: blueIcon, modes: 'BRTS Bus' },
+        { name: 'Mumbai', lat: 19.0760, lng: 72.8777, icon: yellowIcon, modes: 'Local Train · Metro · Bus · Mono Rail' },
+        { name: 'Navi Mumbai', lat: 19.0368, lng: 73.0158, icon: yellowIcon, modes: 'Local Train · Bus' },
+        { name: 'Thane', lat: 19.2183, lng: 72.9781, icon: yellowIcon, modes: 'Local Train · Bus' },
+        { name: 'Pune', lat: 18.5204, lng: 73.8567, icon: whiteIcon, modes: 'Bus · Local Train' },
+        { name: 'Delhi', lat: 28.6139, lng: 77.2090, icon: yellowIcon, modes: 'Metro · Bus · DTC' },
+        { name: 'Bengaluru', lat: 12.9716, lng: 77.5946, icon: whiteIcon, modes: 'Metro · Bus · BMTC' },
+        { name: 'Ahmedabad', lat: 23.0225, lng: 72.5714, icon: whiteIcon, modes: 'AMTS Bus · BRTS · Metro' },
+        { name: 'Nashik', lat: 19.9975, lng: 73.7898, icon: whiteIcon, modes: 'City Bus' },
+        { name: 'Nagpur', lat: 21.1458, lng: 79.0882, icon: whiteIcon, modes: 'Bus · Metro' },
+        { name: 'Surat', lat: 21.1702, lng: 72.8311, icon: whiteIcon, modes: 'BRTS Bus' },
       ];
 
       cities.forEach(function (city) {
@@ -701,8 +678,8 @@
           .addTo(map)
           .bindPopup(
             '<div style="font-family:Inter,sans-serif;min-width:150px;">'
-            + '<div style="font-weight:800;font-size:0.95rem;color:#0f172a;margin-bottom:4px;">' + city.name + '</div>'
-            + '<div style="font-size:0.78rem;color:#64748b;">' + city.modes + '</div>'
+            + '<div style="font-weight:800;font-size:0.95rem;color:#ffffff;margin-bottom:4px;">' + city.name + '</div>'
+            + '<div style="font-size:0.78rem;color:#A0AEC0;">' + city.modes + '</div>'
             + '</div>',
             { offset: [0, -4] }
           );
@@ -720,8 +697,8 @@
   <section class="cta-section" id="download">
     <div class="container cta-box">
       <div class="cta-content">
-        <h2>Ready to make your commute smoother?</h2>
-        <p>Join millions of smart commuters and never miss a beat.</p>
+        <h2>Ready to accelerate your commute?</h2>
+        <p>Join millions of commuters moving at the speed of Next Station.</p>
         <div class="hero-buttons center">
           <a href="https://itunes.apple.com/in/app/m-indicator/id593278253?mt=8" target="_blank" class="store-img-btn">
             <img src="/appstore.png" alt="Download on App Store" />
@@ -740,17 +717,8 @@
     <div class="container footer-content">
       <div class="footer-brand">
         <div class="logo">
-          <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="45" fill="#C10000" />
-            <circle cx="50" cy="50" r="26" fill="white" />
-            <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-            <circle cx="50" cy="50" r="7" fill="white" />
-            <path d="M18 50L30 40V60L18 50Z" fill="white" />
-            <path d="M82 50L70 40V60L82 50Z" fill="white" />
-            <rect x="34" y="47" width="8" height="6" fill="white" />
-            <rect x="58" y="47" width="8" height="6" fill="white" />
-          </svg>
-          <span class="brand-name text-white"><strong>m</strong>-Indicator</span>
+          <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 32px; height: 32px; object-fit: contain;" />
+          <span class="brand-name text-white" style="font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
         </div>
         <p class="mt-2 text-light">Built for the Indian Commuter.</p>
       </div>
@@ -760,8 +728,8 @@
           <a href="#">About Us</a>
           <a href="/M-indicator-2.0/contact.html">Contact Us</a>
           <a href="/M-indicator-2.0/resumedb.html">ResumeDB</a>
-          <a href="/M-indicator-2.0/news.html" style="font-weight: 700; color: var(--primary-blue);">News</a>
-          <a href="/M-indicator-2.0/ad.html" style="font-weight: 600; color: var(--primary-blue);">Advertise with Us</a>
+          <a href="/M-indicator-2.0/news.html" style="font-weight: 700; color: var(--primary-red);">News</a>
+          <a href="/M-indicator-2.0/ad.html" style="font-weight: 600; color: var(--primary-red);">Advertise with Us</a>
         </div>
         <div class="link-group">
           <h4>Legal</h4>
@@ -800,7 +768,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; 2026 Mobond App. All rights reserved.</p>
+      <p>&copy; 2026 Next Station. All rights reserved.</p>
     </div>
   </footer>
 

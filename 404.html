@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page Not Found — m-Indicator</title>
+    <title>Page Not Found — Next Station</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         *,
@@ -18,8 +18,8 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #f7f9fc;
-            color: #1a202c;
+            background: #0A0A0A;
+            color: #FFFFFF;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -27,73 +27,139 @@
             min-height: 100vh;
             text-align: center;
             padding: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Vection Speed Lines */
+        .speed-lines-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .speed-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFE600, transparent);
+            opacity: 0.3;
+            animation: speedLineRun 1.5s linear infinite;
+        }
+
+        .speed-line:nth-child(1) { top: 20%; width: 150px; animation-delay: 0s; animation-duration: 1.2s; }
+        .speed-line:nth-child(2) { top: 40%; width: 250px; animation-delay: 0.4s; animation-duration: 0.8s; }
+        .speed-line:nth-child(3) { top: 60%; width: 200px; animation-delay: 0.2s; animation-duration: 1.5s; }
+        .speed-line:nth-child(4) { top: 80%; width: 300px; animation-delay: 0.6s; animation-duration: 1.0s; }
+
+        @keyframes speedLineRun {
+            0% {
+                left: -150%;
+                transform: scaleX(0.5);
+            }
+            50% {
+                transform: scaleX(1.5);
+            }
+            100% {
+                left: 150%;
+                transform: scaleX(0.5);
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
         }
 
         .logo-ring {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: #C10000;
+            width: 90px;
+            height: 90px;
+            border-radius: 24px;
+            background: #141414;
+            border: 1px solid rgba(255, 230, 0, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 24px;
-            box-shadow: 0 8px 24px rgba(193, 0, 0, 0.3);
+            margin: 0 auto 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.3s;
+        }
+
+        .logo-ring:hover {
+            border-color: #FFE600;
+        }
+
+        .logo-ring img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
         }
 
         h1 {
-            font-size: 6rem;
+            font-size: 7rem;
             font-weight: 800;
-            color: #C10000;
+            color: #FFE600;
             line-height: 1;
+            margin-bottom: 8px;
+            letter-spacing: -0.05em;
         }
 
         h2 {
-            font-size: 1.75rem;
+            font-size: 2rem;
             font-weight: 700;
-            margin: 12px 0 8px;
+            margin-bottom: 16px;
+            color: #FFFFFF;
         }
 
         p {
-            font-size: 1rem;
-            color: #718096;
+            font-size: 1.1rem;
+            color: #A0AEC0;
             max-width: 400px;
-            margin: 0 auto 32px;
+            margin: 0 auto 36px;
+            line-height: 1.6;
         }
 
         .btn {
             display: inline-block;
-            background: #1A428A;
-            color: white;
+            background: #FFE600;
+            color: #0A0A0A;
             text-decoration: none;
-            padding: 14px 32px;
+            padding: 14px 36px;
             border-radius: 30px;
             font-weight: 700;
-            font-size: 1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 14px rgba(255, 230, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(26, 66, 138, 0.3);
+            background-color: #E6CF00;
+            box-shadow: 0 8px 24px rgba(255, 230, 0, 0.4);
         }
     </style>
 </head>
 
 <body>
-    <div class="logo-ring">
-        <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="26" fill="white" />
-            <rect x="0" y="38" width="100" height="24" rx="4" fill="white" opacity="0.3" />
-            <circle cx="50" cy="50" r="7" fill="#C10000" />
-            <path d="M18 50L30 40V60L18 50Z" fill="white" />
-            <path d="M82 50L70 40V60L82 50Z" fill="white" />
-        </svg>
+    <div class="speed-lines-container">
+        <div class="speed-line"></div>
+        <div class="speed-line"></div>
+        <div class="speed-line"></div>
+        <div class="speed-line"></div>
     </div>
-    <h1>404</h1>
-    <h2>Page Not Found</h2>
-    <p>The page you're looking for doesn't exist or has been moved.</p>
-    <a href="/M-indicator-2.0/" class="btn">← Go Back Home</a>
+    <div class="content">
+        <div class="logo-ring">
+            <img src="/next-station-icon.png" alt="Next Station Icon" />
+        </div>
+        <h1>404</h1>
+        <h2>Page Not Found</h2>
+        <p>The page you're looking for doesn't exist or has been moved.</p>
+        <a href="/M-indicator-2.0/" class="btn">← Go Back Home</a>
+    </div>
 </body>
 
 </html>

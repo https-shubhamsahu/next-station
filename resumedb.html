@@ -5,30 +5,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/M-indicator-2.0/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ResumeDB - m-Indicator</title>
+    <title>ResumeDB - Next Station</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css" />
     <style>
         /* =============================================
-           RESUMEDB PAGE — Light Professional Theme
-           Primary: #1A428A (m-Indicator Blue)
-           Accent:  #C10000 (m-Indicator Red)
+           RESUMEDB PAGE — Dark Professional Theme
+           Primary: #FFE600 (Next Station Yellow)
+           Accent:  #0A0A0A (Next Station Matte Black)
            ============================================= */
         :root {
-            --pro-bg: #f0f4f8;
-            --pro-white: #ffffff;
-            --pro-blue: #1A428A;
-            --pro-blue-light: #e8eef8;
-            --pro-blue-mid: #2d5fba;
-            --pro-red: #C10000;
-            --pro-text: #0f172a;
-            --pro-text-mid: #334155;
-            --pro-text-muted: #64748b;
-            --pro-border: #e2e8f0;
-            --pro-border-focus: #1A428A;
-            --pro-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-            --pro-shadow-md: 0 4px 16px rgba(26, 66, 138, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
-            --pro-shadow-lg: 0 12px 40px rgba(26, 66, 138, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+            --pro-bg: #0A0A0A;
+            --pro-white: #141414;
+            --pro-blue: var(--primary-red);
+            --pro-blue-light: rgba(255, 230, 0, 0.08);
+            --pro-blue-mid: var(--primary-red-hover);
+            --pro-red: var(--primary-red);
+            --pro-text: #FFFFFF;
+            --pro-text-mid: #E2E8F0;
+            --pro-text-muted: #A0AEC0;
+            --pro-border: rgba(255, 230, 0, 0.12);
+            --pro-border-focus: var(--primary-red);
+            --pro-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+            --pro-shadow-md: 0 4px 20px rgba(0, 0, 0, 0.6);
+            --pro-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.8);
         }
 
         .career-main {
@@ -50,7 +50,8 @@
 
         /* ============ ResumeDB Hero Section ============ */
         .resume-db-hero {
-            background: linear-gradient(160deg, #1A428A 0%, #0f2a5c 100%);
+            background: linear-gradient(135deg, #0A0A0A 0%, #121212 100%);
+            border-bottom: 1px solid rgba(255, 230, 0, 0.12);
             color: white;
             padding: 72px 24px 56px;
             text-align: center;
@@ -110,8 +111,8 @@
         }
 
         .verified-banner {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 230, 0, 0.04);
+            border: 1px solid rgba(255, 230, 0, 0.2);
             backdrop-filter: blur(8px);
             padding: 14px 20px;
             display: flex;
@@ -591,17 +592,8 @@
     <div class="drawer-header">
             <div class="drawer-profile">
         <a href="/M-indicator-2.0/" class="logo text-decoration-none" style="text-decoration:none; margin: 0; padding: 0;">
-          <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="45" fill="#C10000" />
-            <circle cx="50" cy="50" r="26" fill="white" />
-            <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-            <circle cx="50" cy="50" r="7" fill="white" />
-            <path d="M18 50L30 40V60L18 50Z" fill="white" />
-            <path d="M82 50L70 40V60L82 50Z" fill="white" />
-            <rect x="34" y="47" width="8" height="6" fill="white" />
-            <rect x="58" y="47" width="8" height="6" fill="white" />
-          </svg>
-          <span class="brand-name" style="font-size: 1.1rem;"><strong>m</strong>-Indicator</span>
+          <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 32px; height: 32px; object-fit: contain;" />
+          <span class="brand-name" style="font-size: 1.1rem; font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
         </a>
       </div>
       <button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">
@@ -612,14 +604,14 @@
       </button>
     </div>
     <ul class="drawer-nav">
-      <li><a href="/M-indicator-2.0/" class="active"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span> Home</a></li>
+      <li><a href="/M-indicator-2.0/"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span> Home</a></li>
       <li><a href="/M-indicator-2.0/#features"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="9" height="9" rx="1"/><rect x="13" y="2" width="9" height="9" rx="1"/><rect x="2" y="13" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/></svg></span> Ecosystem</a></li>
       <li><a href="/M-indicator-2.0/#cities"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span> Our Cities</a></li>
       <li><a href="/M-indicator-2.0/#story"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></span> Origin Story</a></li>
       <li><a href="/M-indicator-2.0/news.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v8a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> News</a></li>
-      <li><a href="/M-indicator-2.0/upcoming.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> M-Indicator 2.0</a></li>
+      <li><a href="/M-indicator-2.0/upcoming.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Next Station 2.0</a></li>
       <div class="drawer-divider"></div>
-      <li><a href="/M-indicator-2.0/resumedb.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></span> ResumeDB</a></li>
+      <li><a href="/M-indicator-2.0/resumedb.html" class="active"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></span> ResumeDB</a></li>
       <li><a href="/M-indicator-2.0/ad.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span> Advertising</a></li>
       <div class="drawer-divider"></div>
       <li><a href="/M-indicator-2.0/contact.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></span> Contact Us</a></li>
@@ -646,7 +638,7 @@
           </svg>
         </a>
       </div>
-      <p class="drawer-copyright">&copy; 2026 Mobond App · Built for the Indian Commuter</p>
+      <p class="drawer-copyright">&copy; 2026 Next Station · Built for the Indian Commuter</p>
     </div>
   </aside>
 
@@ -658,23 +650,14 @@
           <span></span><span></span><span></span>
         </button>
         <a href="/M-indicator-2.0/" class="logo text-decoration-none" style="text-decoration:none;">
-          <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="45" fill="#C10000" />
-            <circle cx="50" cy="50" r="26" fill="white" />
-            <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-            <circle cx="50" cy="50" r="7" fill="white" />
-            <path d="M18 50L30 40V60L18 50Z" fill="white" />
-            <path d="M82 50L70 40V60L82 50Z" fill="white" />
-            <rect x="34" y="47" width="8" height="6" fill="white" />
-            <rect x="58" y="47" width="8" height="6" fill="white" />
-          </svg>
-          <span class="brand-name"><strong>m</strong>-Indicator</span>
+          <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 36px; height: 36px; object-fit: contain;" />
+          <span class="brand-name" style="font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
         </a>
       </div>
-            <div class="nav-links">
-        <a href="/M-indicator-2.0/upcoming.html" style="color:var(--primary-blue);font-weight:700;font-size:1.05rem;">M-Indicator 2.0</a>
+      <div class="nav-links">
+        <a href="/M-indicator-2.0/upcoming.html" style="color:var(--primary-red);font-weight:700;font-size:1.05rem;">Next Station 2.0</a>
         <a href="/M-indicator-2.0/resumedb.html" class="btn"
-          style="background-color:var(--primary-red);color:white;border-radius:30px;font-weight:700;padding:12px 28px;font-size:1.05rem;">ResumeDB</a>
+          style="background-color:var(--primary-red);color:#0a0a0a;border-radius:30px;font-weight:700;padding:12px 28px;font-size:1.05rem;">ResumeDB</a>
       </div>
     </div>
   </nav>
@@ -726,7 +709,7 @@
                     <span style="font-size: 0.75rem; color: rgba(255,255,255,0.8); text-transform: uppercase;">Powered
                         by</span>
                     <span
-                        style="font-size: 0.85rem; font-weight: 800; color: white; background: #C10000; padding: 2px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);">m-indicator</span>
+                        style="font-size: 0.85rem; font-weight: 800; color: #0a0a0a; background: var(--primary-red); padding: 2px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);">Next Station</span>
                 </div>
 
                 <h1 style="color: white;">ResumeDB</h1>
@@ -739,8 +722,8 @@
                         <polyline points="22 4 12 14.01 9 11.01"></polyline>
                     </svg>
                     <div>
-                        <h2>Verified by m-indicator</h2>
-                        <p>Your profile will be visible to trusted employers on the m-indicator network.</p>
+                        <h2>Verified by Next Station</h2>
+                        <p>Your profile will be visible to trusted employers on the Next Station network.</p>
                     </div>
                 </div>
 
@@ -821,7 +804,7 @@
         <section class="corporate-careers">
             <div class="cc-container reveal">
                 <div class="cc-eyebrow">🏢 Join the Team</div>
-                <h2>Work at Mobond</h2>
+                <h2>Work at Next Station</h2>
                 <p>Join the team that simplifies transit for millions of commuters every day. Drop your details and
                     we'll be in touch.</p>
 
@@ -886,8 +869,7 @@
                             Send Application
                         </button>
                     </form>
-                    <div class="cc-form-footer">We typically respond within 2–3 business days · careers@mobond.com
-                    </div>
+                    <div class="cc-form-footer">We typically respond within 2–3 business days · careers@nextstation.in</div>
                 </div>
             </div>
         </section>
@@ -929,17 +911,8 @@
         <div class="container footer-content">
             <div class="footer-brand">
                 <a href="/M-indicator-2.0/" class="logo" style="text-decoration: none;">
-                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="50" cy="50" r="45" fill="#C10000" />
-                        <circle cx="50" cy="50" r="26" fill="white" />
-                        <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-                        <circle cx="50" cy="50" r="7" fill="white" />
-                        <path d="M18 50L30 40V60L18 50Z" fill="white" />
-                        <path d="M82 50L70 40V60L82 50Z" fill="white" />
-                        <rect x="34" y="47" width="8" height="6" fill="white" />
-                        <rect x="58" y="47" width="8" height="6" fill="white" />
-                    </svg>
-                    <span class="brand-name text-white"><strong>m</strong>-Indicator</span>
+                    <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 32px; height: 32px; object-fit: contain;" />
+                    <span class="brand-name text-white" style="font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
                 </a>
                 <p class="mt-2 text-light">Built for the Indian Commuter.</p>
             </div>
@@ -949,7 +922,7 @@
                     <a href="/M-indicator-2.0/#about">About Us</a>
                     <a href="/M-indicator-2.0/contact.html">Contact Us</a>
                     <a href="/M-indicator-2.0/resumedb.html" style="font-weight: 700; color: var(--primary-red);">ResumeDB</a>
-                    <a href="/M-indicator-2.0/ad.html" style="font-weight: 600; color: var(--primary-blue);">Advertise with Us</a>
+                    <a href="/M-indicator-2.0/ad.html" style="font-weight: 600; color: var(--primary-red);">Advertise with Us</a>
                 </div>
                 <div class="link-group">
                     <h4>Legal</h4>
@@ -988,7 +961,7 @@
             </div>
         </div>
         <div class="container footer-bottom">
-            <p>&copy; 2026 Mobond App. All rights reserved.</p>
+            <p>&copy; 2026 Next Station. All rights reserved.</p>
         </div>
     </footer>
 </body>

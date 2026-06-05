@@ -5,22 +5,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/M-indicator-2.0/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>News & Updates — m-Indicator</title>
+    <title>News & Updates — Next Station</title>
     <meta name="description"
-        content="Stay updated with the latest Mumbai & India transit news, alerts and updates from m-Indicator." />
+        content="Stay updated with the latest Mumbai & India transit news, alerts and updates from Next Station." />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css" />
     <style>
         /* ── News Page Styles ── */
         .news-main {
             margin-top: 76px;
-            background: #f0f4f8;
+            background: var(--bg-white);
             min-height: 100vh;
         }
 
         /* Hero */
         .news-hero {
-            background: linear-gradient(160deg, #1A428A 0%, #0f2a5c 100%);
+            background: linear-gradient(135deg, #0A0A0A 0%, #121212 100%);
+            border-bottom: 1px solid rgba(255, 230, 0, 0.12);
             padding: 72px 24px 56px;
             text-align: center;
             position: relative;
@@ -74,13 +75,15 @@
 
         /* Filter bar */
         .news-filter-bar {
-            background: white;
-            border-bottom: 1px solid #e2e8f0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 230, 0, 0.12);
             padding: 0 24px;
             position: sticky;
             top: 76px;
             z-index: 100;
-            box-shadow: 0 2px 8px rgba(26, 66, 138, 0.06);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
         }
 
         .news-filter-inner {
@@ -105,18 +108,18 @@
             font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
-            border: 1.5px solid #e2e8f0;
-            background: white;
-            color: #64748b;
+            border: 1.5px solid rgba(255, 230, 0, 0.15);
+            background: #141414;
+            color: var(--text-light);
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
 
         .filter-chip:hover,
         .filter-chip.active {
-            background: #1A428A;
-            color: white;
-            border-color: #1A428A;
+            background: var(--primary-red);
+            color: #0A0A0A;
+            border-color: var(--primary-red);
         }
 
         /* News grid */
@@ -134,11 +137,11 @@
 
         /* News card */
         .news-card {
-            background: white;
+            background: #141414;
             border-radius: 16px;
             overflow: hidden;
-            border: 1px solid #e8eef8;
-            box-shadow: 0 2px 12px rgba(26, 66, 138, 0.06);
+            border: 1px solid rgba(255, 230, 0, 0.12);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
             transition: all 0.25s ease;
             display: flex;
             flex-direction: column;
@@ -147,13 +150,13 @@
 
         .news-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(26, 66, 138, 0.13);
-            border-color: #c7d7f0;
+            box-shadow: 0 12px 32px rgba(255, 230, 0, 0.15);
+            border-color: rgba(255, 230, 0, 0.3);
         }
 
         /* Instagram embed wrapper */
         .card-embed {
-            background: #f8fafc;
+            background: #0D0D0D;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -174,13 +177,13 @@
         .embed-placeholder {
             width: 100%;
             min-height: 320px;
-            background: linear-gradient(135deg, #e8eef8, #f0f4f8);
+            background: linear-gradient(135deg, #0D0D0D, #161616);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            color: #94a3b8;
+            color: var(--text-light);
         }
 
         .embed-placeholder svg {
@@ -214,45 +217,45 @@
         }
 
         .tag-rail {
-            background: rgba(193, 0, 0, 0.08);
-            color: #C10000;
+            background: rgba(255, 230, 0, 0.1);
+            color: var(--primary-red);
         }
 
         .tag-metro {
-            background: rgba(26, 66, 138, 0.08);
-            color: #1A428A;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-dark);
         }
 
         .tag-bus {
-            background: rgba(34, 197, 94, 0.1);
-            color: #16a34a;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
         }
 
         .tag-traffic {
-            background: rgba(234, 179, 8, 0.12);
-            color: #ca8a04;
+            background: rgba(234, 179, 8, 0.15);
+            color: #facc15;
         }
 
         .tag-infra {
-            background: rgba(168, 85, 247, 0.1);
-            color: #9333ea;
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
         }
 
         .tag-alert {
-            background: rgba(239, 68, 68, 0.1);
-            color: #dc2626;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
         }
 
         .card-title {
             font-size: 0.97rem;
             font-weight: 700;
-            color: #0f172a;
+            color: var(--text-dark);
             line-height: 1.4;
         }
 
         .card-desc {
             font-size: 0.85rem;
-            color: #64748b;
+            color: var(--text-light);
             line-height: 1.6;
             flex: 1;
         }
@@ -262,13 +265,13 @@
             align-items: center;
             justify-content: space-between;
             padding-top: 12px;
-            border-top: 1px solid #f0f4f8;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             margin-top: 4px;
         }
 
         .card-date {
             font-size: 0.75rem;
-            color: #94a3b8;
+            color: var(--text-light);
             font-weight: 500;
         }
 
@@ -278,24 +281,25 @@
             gap: 5px;
             font-size: 0.75rem;
             font-weight: 700;
-            color: #1A428A;
+            color: var(--primary-red);
             text-decoration: none;
             transition: color 0.2s;
         }
 
         .card-ig-link:hover {
-            color: #C10000;
+            color: var(--primary-red-hover);
         }
 
         /* Follow CTA */
         .follow-cta {
-            background: linear-gradient(135deg, #1A428A, #0f2a5c);
+            background: #141414;
+            border: 1px solid rgba(255, 230, 0, 0.15);
             border-radius: 20px;
             padding: 48px 40px;
             text-align: center;
             max-width: 1200px;
             margin: 0 auto 80px;
-            color: white;
+            color: var(--text-dark);
             position: relative;
             overflow: hidden;
         }
@@ -304,7 +308,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(255, 230, 0, 0.03) 1px, transparent 1px);
             background-size: 24px 24px;
         }
 
@@ -316,7 +320,7 @@
         }
 
         .follow-cta p {
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--text-light);
             margin-bottom: 28px;
             font-size: 1rem;
             position: relative;
@@ -326,8 +330,8 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: white;
-            color: #1A428A;
+            background: var(--primary-red);
+            color: #0A0A0A;
             font-weight: 800;
             font-size: 0.95rem;
             padding: 14px 32px;
@@ -338,9 +342,9 @@
         }
 
         .follow-btn:hover {
-            background: #f0f4f8;
+            background: var(--primary-red-hover);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 24px rgba(255, 230, 0, 0.25);
         }
 
         @media (max-width: 991px) {
@@ -373,17 +377,8 @@
         <div class="drawer-header">
             <div class="drawer-profile">
                 <a href="/M-indicator-2.0/" class="logo text-decoration-none" style="text-decoration:none; margin: 0; padding: 0;">
-                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="50" cy="50" r="45" fill="#C10000" />
-                        <circle cx="50" cy="50" r="26" fill="white" />
-                        <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-                        <circle cx="50" cy="50" r="7" fill="white" />
-                        <path d="M18 50L30 40V60L18 50Z" fill="white" />
-                        <path d="M82 50L70 40V60L82 50Z" fill="white" />
-                        <rect x="34" y="47" width="8" height="6" fill="white" />
-                        <rect x="58" y="47" width="8" height="6" fill="white" />
-                    </svg>
-                    <span class="brand-name" style="font-size: 1.1rem;"><strong>m</strong>-Indicator</span>
+                    <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 32px; height: 32px; object-fit: contain;" />
+                    <span class="brand-name" style="font-size: 1.1rem; font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
                 </a>
             </div>
             <button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">
@@ -394,7 +389,7 @@
             </button>
         </div>
         <ul class="drawer-nav">
-            <li><a href="/M-indicator-2.0/" class="active"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24"
+            <li><a href="/M-indicator-2.0/"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                             stroke-linejoin="round">
                             <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
@@ -417,7 +412,7 @@
                             <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" />
                             <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
                         </svg></span> Origin Story</a></li>
-            <li><a href="/M-indicator-2.0/news.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            <li><a href="/M-indicator-2.0/news.html" class="active"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v8a2 2 0 01-2 2z" />
                             <polyline points="17 21 17 13 7 13 7 21" />
@@ -427,7 +422,7 @@
                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                             stroke-linejoin="round">
                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                        </svg></span> M-Indicator 2.0</a></li>
+                        </svg></span> Next Station 2.0</a></li>
             <div class="drawer-divider"></div>
             <li><a href="/M-indicator-2.0/resumedb.html"><span class="d-icon"><svg width="18" height="18" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -473,7 +468,7 @@
                     </svg>
                 </a>
             </div>
-            <p class="drawer-copyright">&copy; 2026 Mobond App · Built for the Indian Commuter</p>
+            <p class="drawer-copyright">&copy; 2026 Next Station · Built for the Indian Commuter</p>
         </div>
     </aside>
 
@@ -485,24 +480,15 @@
                     <span></span><span></span><span></span>
                 </button>
                 <a href="/M-indicator-2.0/" class="logo text-decoration-none" style="text-decoration:none;">
-                    <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="50" cy="50" r="45" fill="#C10000" />
-                        <circle cx="50" cy="50" r="26" fill="white" />
-                        <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-                        <circle cx="50" cy="50" r="7" fill="white" />
-                        <path d="M18 50L30 40V60L18 50Z" fill="white" />
-                        <path d="M82 50L70 40V60L82 50Z" fill="white" />
-                        <rect x="34" y="47" width="8" height="6" fill="white" />
-                        <rect x="58" y="47" width="8" height="6" fill="white" />
-                    </svg>
-                    <span class="brand-name"><strong>m</strong>-Indicator</span>
+                    <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 36px; height: 36px; object-fit: contain;" />
+                    <span class="brand-name" style="font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
                 </a>
             </div>
             <div class="nav-links">
                 <a href="/M-indicator-2.0/upcoming.html"
-                    style="color:var(--primary-blue);font-weight:700;font-size:1.05rem;">M-Indicator 2.0</a>
+                    style="color:var(--primary-red);font-weight:700;font-size:1.05rem;">Next Station 2.0</a>
                 <a href="/M-indicator-2.0/resumedb.html" class="btn"
-                    style="background-color:var(--primary-red);color:white;border-radius:30px;font-weight:700;padding:12px 28px;font-size:1.05rem;">ResumeDB</a>
+                    style="background-color:var(--primary-red);color:#0a0a0a;border-radius:30px;font-weight:700;padding:12px 28px;font-size:1.05rem;">ResumeDB</a>
             </div>
         </div>
     </nav>
@@ -1046,8 +1032,8 @@
                     </div>
                     <div class="card-body">
                         <span class="card-tag tag-infra">🏗️ Infrastructure</span>
-                        <div class="card-title">m-Indicator AI Hackathon 2026 at VJTI College</div>
-                        <div class="card-desc">m-Indicator hosted an AI Hackathon at VJTI College on Feb 28. Students
+                        <div class="card-title">Next Station AI Hackathon 2026 at VJTI College</div>
+                        <div class="card-desc">Next Station hosted an AI Hackathon at VJTI College on Feb 28. Students
                             competed to build the next generation of smart transit solutions.</div>
                         <div class="card-footer">
                             <span class="card-date">21 Feb 2026</span>
@@ -1133,22 +1119,13 @@
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer style="margin-top: 0;">
         <div class="container footer-content">
             <div class="footer-brand">
-                <div class="logo">
-                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none">
-                        <circle cx="50" cy="50" r="45" fill="#C10000" />
-                        <circle cx="50" cy="50" r="26" fill="white" />
-                        <rect x="0" y="38" width="100" height="24" rx="4" fill="#1A428A" />
-                        <circle cx="50" cy="50" r="7" fill="white" />
-                        <path d="M18 50L30 40V60L18 50Z" fill="white" />
-                        <path d="M82 50L70 40V60L82 50Z" fill="white" />
-                        <rect x="34" y="47" width="8" height="6" fill="white" />
-                        <rect x="58" y="47" width="8" height="6" fill="white" />
-                    </svg>
-                    <span class="brand-name text-white"><strong>m</strong>-Indicator</span>
-                </div>
+                <a href="/M-indicator-2.0/" class="logo" style="text-decoration: none;">
+                    <img src="/next-station-icon.png" alt="Next Station Icon" style="width: 32px; height: 32px; object-fit: contain;" />
+                    <span class="brand-name text-white" style="font-weight: 800; letter-spacing: -0.5px;">Next<span style="color: var(--primary-red);">Station</span></span>
+                </a>
                 <p class="mt-2 text-light">Built for the Indian Commuter.</p>
             </div>
             <div class="footer-links">
@@ -1157,7 +1134,7 @@
                     <a href="/M-indicator-2.0/#about">About Us</a>
                     <a href="/M-indicator-2.0/contact.html">Contact Us</a>
                     <a href="/M-indicator-2.0/resumedb.html" style="font-weight:700;color:var(--primary-red);">ResumeDB</a>
-                    <a href="/M-indicator-2.0/news.html" style="font-weight:700;color:var(--primary-blue);">News</a>
+                    <a href="/M-indicator-2.0/news.html" style="font-weight:700;color:var(--primary-red);">News</a>
                 </div>
                 <div class="link-group">
                     <h4>Legal</h4>
@@ -1167,7 +1144,7 @@
             </div>
         </div>
         <div class="container footer-bottom">
-            <p>&copy; 2026 Mobond App. All rights reserved.</p>
+            <p>&copy; 2026 Next Station. All rights reserved.</p>
         </div>
     </footer>
 
